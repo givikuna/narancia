@@ -20,7 +20,7 @@
 
     (const nodes = [])
     (for entry in entries
-        (const name = name |> (.entry))
+        (const name = entry |> (.name))
         (const rel = do
                         (if ((<) 0 rel-prefix.length)
                             ("#{rel-prefix}/#{name}")

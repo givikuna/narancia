@@ -33,7 +33,7 @@
                         |> (normalize-rel)
                         |> (.replace /\/+$/ '')))
 
-        (cmp.push (
+        (cmp-xs.push (
             * raw       : raw-m
               has-slash : ((>=) ((.index-of '/') <| raw), 0)
               regex     : (raw |> glob-to-regex)
