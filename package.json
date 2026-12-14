@@ -2,6 +2,7 @@
   "dependencies": {
     "fs": "^0.0.1-security",
     "orthos": "github:givikuna/orthos",
-    "path": "^0.12.7"
+    "path": "^0.12.7",
+    "prelude-ls": "^1.2.1"
   }
 }
