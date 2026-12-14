@@ -15,7 +15,8 @@
                         (if (path.is-absolute config.output-file)
                             (config.output-file)
                         else
-                            (path.join config.dir, config.output-file)))
-                        ))
+                            ((config)
+                                |> (.output-file)
+                                |> (curry$ path.join config.dir))))))
     else
         (process.stdout.write payload)))
