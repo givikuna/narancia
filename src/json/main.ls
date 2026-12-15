@@ -7,7 +7,7 @@
     'prelude-ls'    : {flip}
 })
 
-(const CONFIG-KEYS =
+(const CONFIG_KEYS =
     * \file
     * \outputFile
     * \git

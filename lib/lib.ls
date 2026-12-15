@@ -11,13 +11,13 @@
         switch it
         case '**/' then return '(?:.*/)?'
         case '**'  then return '.*'
-        case '*'   then return '[^/]'
-        case '?'   then return '[^/]*'
+        case '*'   then return '[^/]*'
+        case '?'   then return '[^/]'
         default    then (+) '\\' it)
 
     (const body = pattern.replace /(\*\*\/|\*\*|\*|\?|[.+^${}()|[\]\\])/g, f)
 
-    (new RegExp ((+) '^' body, '$')))
+    (new RegExp "^#{body}$"))
 
 (export compile-patterns = (patterns) -->
     (const xs = (if (patterns |> Array.isArray)
@@ -26,7 +26,7 @@
     (const cmp-xs = [])
 
     (for p in xs
-        (if (||) ((!==) \string (typeof p)), ((===) 0 (p |> (.length)))
+        (if (((!==) \string (typeof p)) or ((===) 0 (p |> (.length))))
             then
                 (continue))
         (const raw-m = (p
@@ -35,11 +35,12 @@
 
         (cmp-xs.push (
             * raw       : raw-m
-              has-slash : ((>=) ((.index-of '/') <| raw), 0)
-              regex     : (raw |> glob-to-regex)
-        ))))
+              has-slash : ((>=) ((.index-of '/') <| raw-m), 0)
+              regex     : (raw-m |> glob-to-regex)
+        )))
+    (cmp-xs))
 
-(export matches-pattern = (name, rel-path, compiled) -->
+(export matches-patterns = (name, rel-path, compiled) -->
     (const rel = normalize-rel rel-path)
 
     (for pat in compiled

@@ -76,7 +76,7 @@
               name: item,
               isDir: false
             });
-          } else if (isAstNode(item)) {
+          } else if (isAtNode(item)) {
             children.push(normalizeAst(item));
           } else if (isPlainObject(item)) {
             children.push.apply(children, entriesFromMap(item));
@@ -98,7 +98,7 @@
   };
   out$.fromJson = fromJson = curry$(function(data, fallbackName){
     var keys;
-    if (isAstNode(data)) {
+    if (isAtNode(data)) {
       return normalizeAst(data);
     }
     if (not$(isPlainObject(data))) {
@@ -121,7 +121,7 @@
         return x$ !== y$;
       })(null, fallbackName) ? fallbackName : '.',
       isDir: true,
-      children: entiresFromMap(data)
+      children: entriesFromMap(data)
     };
   });
   out$.nodeToValue = nodeToValue = function(node){

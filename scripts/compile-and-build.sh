@@ -1,0 +1,1 @@
+narancia-build && nix build

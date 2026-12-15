@@ -1,11 +1,11 @@
 (function(){
-  var fs, path, ref$, CONFIG_FILE, DEFAULTS, hasOwn, isPlainObject, compilePatterns, flip, CONFIGKEYS, readConfigFile, readJsonTree, resolveConfig, out$ = typeof exports != 'undefined' && exports || this;
+  var fs, path, ref$, CONFIG_FILE, DEFAULTS, hasOwn, isPlainObject, compilePatterns, flip, CONFIG_KEYS, readConfigFile, readJsonTree, resolveConfig, out$ = typeof exports != 'undefined' && exports || this;
   fs = require('fs');
   path = require('path');
   ref$ = require('../cli/options'), CONFIG_FILE = ref$.CONFIG_FILE, DEFAULTS = ref$.DEFAULTS;
   ref$ = require('../../lib/lib'), hasOwn = ref$.hasOwn, isPlainObject = ref$.isPlainObject, compilePatterns = ref$.compilePatterns;
   flip = require('prelude-ls').flip;
-  CONFIGKEYS = ['file', 'outputFile', 'git', 'includeGit', 'ignoreFolders', 'ignoreFiles', 'ignore', 'maxDepth', 'dirsFirst', 'showHidden', 'rootName'];
+  CONFIG_KEYS = ['file', 'outputFile', 'git', 'includeGit', 'ignoreFolders', 'ignoreFiles', 'ignore', 'maxDepth', 'dirsFirst', 'showHidden', 'rootName'];
   out$.readConfigFile = readConfigFile = function(rootDir){
     var cfgPath, raw, parsed, e;
     cfgPath = path.join(rootDir, CONFIG_FILE);
@@ -67,7 +67,8 @@
     }
     cfg.compiledIgnoreFolders = compilePatterns(cfg.ignoreFolders);
     cfg.compiledIgnoreFiles = compilePatterns(cfg.ignoreFiles);
-    return cfg.compiledIgnore = compilePatterns(cfg.ignore);
+    cfg.compiledIgnore = compilePatterns(cfg.ignore);
+    return cfg;
   };
   function not$(x){ return !x; }
   function deepEq$(x, y, type){

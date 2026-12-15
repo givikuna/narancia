@@ -43,7 +43,7 @@
         | \-v \--version    => (opts.version = yes)
         | \-f \--file       => (do
                                 (set-opt 'file' on)
-                                (if ((and) ((!=) undefined, inline-val), ((> 0) inline-val.length))
+                                (if (inline-val? and inline-val.length > 0)
                                     (set-opt \outputFile inline-val)))
         | \--output         => (do
                                 (set-opt \file true)

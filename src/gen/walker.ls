@@ -42,7 +42,7 @@
             (for item in val
                 (if (===) \string (typeof item)
                     (children.push { name : item, is-dir : false })
-                else if is-ast-node item
+                else if is-at-node item
                     (children.push normalize-ast item)
                 else if is-plain-object item
                     (children.push(...(entries-from-map item)))))
@@ -52,7 +52,7 @@
     (nodes))
 
 (export from-json = (data, fallback-name) -->
-    (if (is-ast-node data)
+    (if (is-at-node data)
         (return normalize-ast data))
     (if ((not) (is-plain-object data))
         (throw new Error "JSON tree root must be an object"))
@@ -64,7 +64,7 @@
     (
         * name     : (if ((isnt) null fallback-name) then (fallback-name) else then ('.'))
           is-dir   : yes
-          children : entires-from-map data
+          children : entries-from-map data
     ))
 
 (export node-to-value = (node) -->

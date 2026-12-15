@@ -5,7 +5,7 @@
 
 (require! {
     '../../../lib/lib': {should-ignore, sort-nodes},
-    'prelude-ls': {filter,head,flip},
+    'prelude-ls': {filter,head,flip,tail},
     'orthos': {len}
 })
 

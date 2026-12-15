@@ -1,11 +1,11 @@
 (function(){
-  var fs, path, cp, fileMod, ref$, shouldIgnore, sortNodes, filter, head, flip, len, runGit, isGitRepo, listTracked, insertTrackedPath, mapToNodes, walkGit, out$ = typeof exports != 'undefined' && exports || this;
+  var fs, path, cp, fileMod, ref$, shouldIgnore, sortNodes, filter, head, flip, tail, len, runGit, isGitRepo, listTracked, insertTrackedPath, mapToNodes, walkGit, out$ = typeof exports != 'undefined' && exports || this;
   fs = require('fs');
   path = require('path');
   cp = require('child_process');
   fileMod = require('./file');
   ref$ = require('../../../lib/lib'), shouldIgnore = ref$.shouldIgnore, sortNodes = ref$.sortNodes;
-  ref$ = require('prelude-ls'), filter = ref$.filter, head = ref$.head, flip = ref$.flip;
+  ref$ = require('prelude-ls'), filter = ref$.filter, head = ref$.head, flip = ref$.flip, tail = ref$.tail;
   len = require('orthos').len;
   out$.runGit = runGit = curry$(function(args, cwd){
     return curry$(cp.execFileSync)('git', args)(

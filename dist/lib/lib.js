@@ -1,5 +1,5 @@
 (function(){
-  var hasOwn, isPlainObject, normalize, globToRegex, compilePatterns, matchesPattern, shouldIgnore, sortNodes, out$ = typeof exports != 'undefined' && exports || this;
+  var hasOwn, isPlainObject, normalizeRel, globToRegex, compilePatterns, matchesPatterns, shouldIgnore, sortNodes, out$ = typeof exports != 'undefined' && exports || this;
   out$.hasOwn = hasOwn = curry$(function(obj, key){
     return curry$(function(x$, y$){
       return x$ && y$;
@@ -18,7 +18,7 @@
       return x$ === y$;
     })('object', typeof it)), not$(Array.isArray(it)));
   };
-  out$.normalize = normalize = function(it){
+  out$.normalizeRel = normalizeRel = function(it){
     return it.replace(/\\/g, "/");
   };
   out$.globToRegex = globToRegex = function(pattern){
@@ -30,9 +30,9 @@
       case '**':
         return '.*';
       case '*':
-        return '[^/]';
-      case '?':
         return '[^/]*';
+      case '?':
+        return '[^/]';
       default:
         return curry$(function(x$, y$){
           return x$ + y$;
@@ -40,18 +40,14 @@
       }
     };
     body = pattern.replace(/(\*\*\/|\*\*|\*|\?|[.+^${}()|[\]\\])/g, f);
-    return new RegExp(curry$(function(x$, y$){
-      return x$ + y$;
-    })('^', body, '$'));
+    return new RegExp("^" + body + "$");
   };
   out$.compilePatterns = compilePatterns = function(patterns){
-    var xs, cmpXs, i$, len$, p, rawM, results$ = [], fn$ = curry$(function(x$, y$){
-      return x$ || y$;
-    }), fn1$ = curry$(function(x$, y$){
+    var xs, cmpXs, i$, len$, p, rawM, fn$ = curry$(function(x$, y$){
       return !deepEq$(x$, y$, '===');
-    }), fn2$ = curry$(function(x$, y$){
+    }), fn1$ = curry$(function(x$, y$){
       return deepEq$(x$, y$, '===');
-    }), fn5$ = curry$(function(x$, y$){
+    }), fn4$ = curry$(function(x$, y$){
       return x$ >= y$;
     });
     xs = Array.isArray(
@@ -61,38 +57,38 @@
     cmpXs = [];
     for (i$ = 0, len$ = xs.length; i$ < len$; ++i$) {
       p = xs[i$];
-      if (fn$(fn1$('string', typeof p), fn2$(0, fn3$(
-      p)))) {
+      if (fn$('string', typeof p) || fn1$(0, fn2$(
+      p))) {
         continue;
       }
-      rawM = fn4$(
+      rawM = fn3$(
       normalizeRel(
       p));
-      results$.push(cmpXs.push({
+      cmpXs.push({
         raw: rawM,
-        hasSlash: fn5$(fn6$(raw), 0),
+        hasSlash: fn4$(fn5$(rawM), 0),
         regex: globToRegex(
-        raw)
-      }));
+        rawM)
+      });
     }
-    return results$;
-    function fn3$(it){
+    return cmpXs;
+    function fn2$(it){
       return it.length;
     }
-    function fn4$(it){
+    function fn3$(it){
       return it.replace(/\/+$/, '');
     }
-    function fn6$(it){
+    function fn5$(it){
       return it.indexOf('/');
     }
   };
-  out$.matchesPattern = matchesPattern = curry$(function(name, relPath, complied){
-    var rel, i$, ref$, len$, pat, fn$ = curry$(function(x$, y$){
+  out$.matchesPatterns = matchesPatterns = curry$(function(name, relPath, compiled){
+    var rel, i$, len$, pat, fn$ = curry$(function(x$, y$){
       return x$ || y$;
     });
     rel = normalizeRel(relPath);
-    for (i$ = 0, len$ = (ref$ = compiled).length; i$ < len$; ++i$) {
-      pat = ref$[i$];
+    for (i$ = 0, len$ = compiled.length; i$ < len$; ++i$) {
+      pat = compiled[i$];
       if (pat.hasSlash) {
         if (pat.regex.test(rel)) {
           return true;

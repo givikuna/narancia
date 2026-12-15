@@ -21,7 +21,7 @@
     takeVal = curry$(function(flag, inlineVal){
       if (curry$(function(x$, y$){
         return !deepEq$(x$, y$, '===');
-      })(undefined(inlineVal))) {
+      })(undefined, inlineVal)) {
         inlineVal;
       }
       i = inc(i);
@@ -30,7 +30,7 @@
       })(
       len(
       argv))) {
-        throw new Error("Missing value for " + flag);
+        throw new Error("missing value for " + flag);
       }
       return argv[i];
     });
@@ -59,7 +59,7 @@
       case '-f':
       case '--file':
         setOpt('file', true);
-        if (!deepEq$(inlineVal, undefined, '===') && inlineVal.length > 0) {
+        if (inlineVal != null && inlineVal.length > 0) {
           setOpt('outputFile', inlineVal);
         }
         break;
