@@ -1,1 +1,2 @@
-# finds reads the json config
+(const fs = require 'fs')
+(const path = )
