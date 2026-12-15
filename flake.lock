@@ -3,7 +3,7 @@
     "fenix": {
       "inputs": {
         "nixpkgs": [
-          "gvpkgs",
+          "gvpkgs-flake",
           "nixpkgs"
         ],
         "rust-analyzer-src": "rust-analyzer-src"
@@ -22,7 +22,7 @@
         "type": "github"
       }
     },
-    "gvpkgs": {
+    "gvpkgs-flake": {
       "inputs": {
         "fenix": "fenix",
         "mk-script": "mk-script",
@@ -50,6 +50,21 @@
         "owner": "givikuna",
         "repo": "nix-mkScript",
         "rev": "c7093e3e5bfcef5c3ec7f3e9662a54f87733bcfd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "givikuna",
+        "repo": "nix-mkScript",
+        "type": "github"
+      }
+    },
+    "mk-script_2": {
+      "locked": {
+        "lastModified": 1797309550,
+        "narHash": "sha256-B9Zo7QB6JFVAZ+uN+BvhmbWGI7769/cfb43oTz1FocE=",
+        "owner": "givikuna",
+        "repo": "nix-mkScript",
+        "rev": "d205e986ed4e4c07ba9c5f898e12eefc62799ecd",
         "type": "github"
       },
       "original": {
@@ -109,7 +124,8 @@
     },
     "root": {
       "inputs": {
-        "gvpkgs": "gvpkgs",
+        "gvpkgs-flake": "gvpkgs-flake",
+        "mk-script": "mk-script_2",
         "nixpkgs": "nixpkgs_2"
       }
     },

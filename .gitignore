@@ -6,3 +6,6 @@
 
 # pkgs
 node_modules
+
+# compiled
+result

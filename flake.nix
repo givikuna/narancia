@@ -3,14 +3,16 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    gvpkgs.url = "github:givikuna/gvpkgs";
+    gvpkgs-flake.url = "github:givikuna/gvpkgs";
+    mk-script.url = "github:givikuna/nix-mkScript";
   };
 
   outputs =
     {
       self,
       nixpkgs,
-      gvpkgs,
+      gvpkgs-flake,
+      mk-script,
     }:
     let
       systems = [
@@ -25,7 +27,7 @@
         system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
-          livescript = gvpkgs.packages.${system}.livescript;
+          livescript = gvpkgs-flake.packages.${system}.livescript;
 
           narancia = pkgs.stdenvNoCC.mkDerivation {
             pname = "narancia";
@@ -85,15 +87,19 @@
         system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
-          livescript = gvpkgs.packages.${system}.livescript;
+          gvpkgs = gvpkgs-flake.packages.${system};
+          mkScript = mk-script.lib.mkScript pkgs { };
         in
         {
           default = pkgs.mkShell {
             packages = [
-              livescript
+              gvpkgs.livescript
 
               pkgs.nodejs
               pkgs.git
+
+              (mkScript "narancia-build" "scripts/build.lisp")
+              (mkScript "narancia-sync-ver" "scripts/sync-ver.lisp")
             ];
           };
         }
