@@ -1,17 +1,17 @@
 {
-  description = "narancia - File tree generator written in LiveScript";
-
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    gvpkgs-flake.url = "github:givikuna/gvpkgs";
+
     mk-script.url = "github:givikuna/nix-mkScript";
+
+    gvpkgs.url = "github:givikuna/gvpkgs";
   };
 
   outputs =
     {
       self,
       nixpkgs,
-      gvpkgs-flake,
+      gvpkgs,
       mk-script,
     }:
     let
@@ -20,19 +20,38 @@
         "aarch64-linux"
         "aarch64-darwin"
       ];
-      forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f system);
+      forAllSystems = nixpkgs.lib.genAttrs systems;
     in
     {
       packages = forAllSystems (
         system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
-          livescript = gvpkgs-flake.packages.${system}.livescript;
+          inherit (pkgs) lib;
+          livescript = gvpkgs.packages.${system}.livescript;
 
-          narancia = pkgs.stdenvNoCC.mkDerivation {
+          narancia = pkgs.buildNpmPackage {
             pname = "narancia";
-            version = "0.1.0";
-            src = pkgs.lib.cleanSource ./.;
+            version = lib.strings.trim (builtins.readFile ./.version);
+
+            src = lib.cleanSourceWith {
+              src = lib.cleanSource ./.;
+              filter =
+                path: _type:
+                let
+                  baseName = baseNameOf (toString path);
+                in
+                !(builtins.elem baseName [
+                  "node_modules"
+                  ".direnv"
+                  "dist"
+                  "result"
+                ]);
+            };
+
+            npmDepsHash = "sha256-PIyahTUfQbI8+Ng3Y63gx38Dpjf+3GzBWwY5/LerMyY=";
+            dontNpmBuild = true;
+            makeCacheWritable = true;
 
             nativeBuildInputs = [
               livescript
@@ -41,29 +60,39 @@
 
             buildPhase = ''
               runHook preBuild
+              set -euo pipefail
+
               mkdir -p dist
               lsc -c --no-header -o dist main.ls
-              find lib src -name '*.ls' | while IFS= read -r file; do
+
+              while IFS= read -r file; do
                 out_dir="dist/$(dirname "$file")"
                 mkdir -p "$out_dir"
                 lsc -c --no-header -o "$out_dir" "$file"
-              done
+              done < <(find lib src -type f -name '*.ls')
+
               runHook postBuild
             '';
 
             installPhase = ''
               runHook preInstall
+
               mkdir -p "$out/lib/narancia" "$out/bin"
               cp -r dist/* "$out/lib/narancia/"
+              if [ -d node_modules ]; then
+                cp -r node_modules "$out/lib/narancia/"
+              fi
+
               makeWrapper "${pkgs.nodejs}/bin/node" "$out/bin/narancia" \
                 --add-flags "$out/lib/narancia/main.js" \
-                --suffix PATH : "${pkgs.lib.makeBinPath [ pkgs.git ]}"
+                --suffix PATH : "${lib.makeBinPath [ pkgs.git ]}"
+
               runHook postInstall
             '';
 
-            meta = with pkgs.lib; {
+            meta = {
               description = "File tree generator written in LiveScript";
-              license = licenses.mit;
+              license = lib.licenses.mit;
               mainProgram = "narancia";
               platforms = systems;
             };
@@ -78,7 +107,7 @@
       apps = forAllSystems (system: {
         narancia = {
           type = "app";
-          program = "${self.packages.${system}.narancia}/bin/narancia";
+          program = nixpkgs.lib.getExe self.packages.${system}.narancia;
         };
         default = self.apps.${system}.narancia;
       });
@@ -87,19 +116,24 @@
         system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
-          gvpkgs = gvpkgs-flake.packages.${system};
-          mkScript = mk-script.lib.mkScript pkgs { };
+          livescript = gvpkgs.packages.${system}.livescript;
+          mkScript = mk-script.lib.mkScript pkgs {
+            src = ./.;
+            customInterpreters = {
+              "ls" = "${livescript}/bin/lsc";
+            };
+          };
         in
         {
           default = pkgs.mkShell {
             packages = [
-              gvpkgs.livescript
-
+              livescript
               pkgs.nodejs
               pkgs.git
 
               (mkScript "narancia-build" "scripts/build.lisp")
               (mkScript "narancia-sync-ver" "scripts/sync-ver.lisp")
+              (mkScript "narancia-prefetch-npm-deps" "scripts/prefetch-npm-deps.sh")
             ];
           };
         }
@@ -112,7 +146,10 @@
           narancia = self.packages.${system}.narancia;
         in
         {
-          smoke-test = pkgs.runCommand "narancia-smoke-test" { } ''
+          smoke-test = pkgs.runCommand "narancia-smoke-test" { nativeBuildInputs = [ pkgs.git ]; } ''
+            set -euo pipefail
+
+            # 1. JSON tree rendering
             cat > tree.json << 'EOF'
             {
               ".acrithis": {
@@ -139,6 +176,29 @@
             ${narancia}/bin/narancia --from-json tree.json > out.txt
             grep -q "├── acrithis.db" out.txt
             grep -q "└── <hash>.olean" out.txt
+
+            mkdir -p repo/sub
+            cd repo
+            touch tracked.txt untracked.txt sub/nested.txt
+            git init -q
+            git config user.email "test@example.com"
+            git config user.name "Test"
+            git add tracked.txt sub/nested.txt
+            git commit -qm "init"
+
+            ${narancia}/bin/narancia --git > git.txt
+            grep -q "tracked.txt" git.txt
+            ! grep -q "untracked.txt" git.txt
+            ! grep -q "\.git" git.txt
+
+            ${narancia}/bin/narancia --git --file
+            test -f narancia.txt
+            grep -q "tracked.txt" narancia.txt
+
+            printf '{"ignoreFiles":["tracked.txt"]}\n' > .narancia.json
+            ! ${narancia}/bin/narancia | grep -q "tracked.txt"
+            ${narancia}/bin/narancia --override | grep -q "tracked.txt"
+
             touch "$out"
           '';
         }

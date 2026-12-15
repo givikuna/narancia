@@ -17,6 +17,6 @@
                         else
                             ((config)
                                 |> (.output-file)
-                                |> (curry$ path.join config.dir))))))
+                                |> ((curry$ path.join) config.dir))))))
     else
         (process.stdout.write payload)))

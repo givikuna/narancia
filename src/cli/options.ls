@@ -1,7 +1,7 @@
 export const VERSION = '0.0.1'
 export const CONFIG_FILE = '.narancia.json'
 
-export const defaults =
+export const DEFAULTS =
     * dir: '.'
       file: off
       output-file: 'narancia.txt'

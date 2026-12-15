@@ -31,6 +31,6 @@
         (const output = gen.generate config, json-data)
 
         (out.emit output, config)
-    catch {err}
+    catch err
         (process.stderr.write "narancia #{err.message}\n")
         (process.exit-code = 1)))
