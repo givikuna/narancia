@@ -37,16 +37,19 @@ git add tracked.txt sub/nested.txt
 git commit -qm "init"
 
 "$NARANCIA_BIN" --git > git.txt
-grep -q "tracked.txt" git.txt
-! grep -q "untracked.txt" git.txt
-! grep -q "\.git" git.txt
+grep -qE "(├──|└──) tracked\.txt$" git.txt
+! grep -qE "(├──|└──) untracked\.txt$" git.txt
+! grep -qE "(├──|└──) \.git/?$" git.txt
 
 "$NARANCIA_BIN" --git --file
 test -f narancia.txt
-grep -q "tracked.txt" narancia.txt
+grep -qE "(├──|└──) tracked\.txt$" narancia.txt
 
 printf '{"ignoreFiles":["tracked.txt"]}\n' > .narancia.json
-! "$NARANCIA_BIN" | grep -q "tracked.txt"
-"$NARANCIA_BIN" --override | grep -q "tracked.txt"
+"$NARANCIA_BIN" > cfg.txt
+! grep -qE "(├──|└──) tracked\.txt$" cfg.txt
+
+"$NARANCIA_BIN" --override > override.txt
+grep -qE "(├──|└──) tracked\.txt$" override.txt
 
 touch "$out"

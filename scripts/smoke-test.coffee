@@ -31,6 +31,10 @@ runGit = (args, cwd) ->
     encoding: 'utf8'
     stdio: ['ignore', 'pipe', 'pipe']
 
+hasEntry = (output, name) ->
+  escaped = name.replace /[.*+?^${}()|[\]\\]/g, '\\$&'
+  new RegExp("[├└]── #{escaped}$", 'm').test output
+
 tmpDir = fs.mkdtempSync path.join(os.tmpdir(), 'narancia-smoke-')
 
 try
@@ -69,26 +73,26 @@ try
   runGit ['commit', '-qm', 'init'], repoDir
 
   gitOut = runNarancia ['--git'], repoDir
-  assert.ok gitOut.includes('tracked.txt'), 'Expected "tracked.txt" in --git output'
-  assert.ok not gitOut.includes('untracked.txt'), 'Did not expect "untracked.txt" in --git output'
-  assert.ok not gitOut.includes('.git'), 'Did not expect ".git" in --git output'
+  assert.ok hasEntry(gitOut, 'tracked.txt'), 'Expected "tracked.txt" in --git output'
+  assert.ok not hasEntry(gitOut, 'untracked.txt'), 'Did not expect "untracked.txt" in --git output'
+  assert.ok not /[├└]── \.git\/?$/m.test(gitOut), 'Did not expect ".git" in --git output'
   console.log 'PASS: --git filtering'
 
   runNarancia ['--git', '--file'], repoDir
   outFilePath = path.join repoDir, 'narancia.txt'
   assert.ok fs.existsSync(outFilePath), 'Expected narancia.txt to be created'
   outFileContent = fs.readFileSync outFilePath, 'utf8'
-  assert.ok outFileContent.includes('tracked.txt'), 'Expected "tracked.txt" in narancia.txt'
+  assert.ok hasEntry(outFileContent, 'tracked.txt'), 'Expected "tracked.txt" in narancia.txt'
   console.log 'PASS: --git --file output'
 
   configPath = path.join repoDir, '.narancia.json'
   fs.writeFileSync configPath, '{"ignoreFiles":["tracked.txt"]}\n', 'utf8'
 
   cfgOut = runNarancia [], repoDir
-  assert.ok not cfgOut.includes('tracked.txt'), 'Expected .narancia.json to ignore tracked.txt'
+  assert.ok not hasEntry(cfgOut, 'tracked.txt'), 'Expected .narancia.json to ignore tracked.txt'
 
   overrideOut = runNarancia ['--override'], repoDir
-  assert.ok overrideOut.includes('tracked.txt'), 'Expected --override to ignore .narancia.json'
+  assert.ok hasEntry(overrideOut, 'tracked.txt'), 'Expected --override to ignore .narancia.json'
   console.log 'PASS: .narancia.json and --override'
 
   console.log 'All smoke tests passed.'

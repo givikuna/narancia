@@ -25,6 +25,6 @@ pkgs.mkShell {
     (mkScript "narancia-prefetch-npm-deps" "scripts/prefetch-npm-deps.sh")
     (mkScript "narancia-smoke-test" "scripts/smoke-test.coffee")
     (mkScript "narancia-compile-and-build" "scripts/compile-and-build.sh")
-    (mkScript "narancia-bump-ber" "scripts/bump-ver.nu")
+    (mkScript "narancia-bump-ver" "scripts/bump-ver.nu")
   ];
 }
