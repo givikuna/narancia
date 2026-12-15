@@ -17,15 +17,15 @@
 
     (i = 0)
 
-    (const take-val = (flag, inline-val) -->
-        (if ((!==) undefined inline-val)
+    (take-val = (flag, inline-val) -->
+        (if ((!==) undefined, inline-val)
             (inline-val))
         (i := inc i)
         (if ((argv)
                     |> len
                     |> (i >=))
-            (throw new Error "Missing value for #{flag}"))
-        argv[i])
+            (throw new Error "missing value for #{flag}"))
+        (argv[i]))
 
     (while ((argv)
                     |> len
@@ -43,11 +43,11 @@
         | \-v \--version    => (opts.version = yes)
         | \-f \--file       => (do
                                 (set-opt 'file' on)
-                                (if ((inline-val !== undefined) and (inline-val.length > 0))
-                                    (set-opt 'outputFile' inline-val)))
+                                (if ((and) ((!=) undefined, inline-val), ((> 0) inline-val.length))
+                                    (set-opt \outputFile inline-val)))
         | \--output         => (do
-                                (set-opt 'file' true)
-                                (set-opt 'output-fil' (take-val flag, inline-val)))
+                                (set-opt \file true)
+                                (set-opt \output-fil (take-val flag, inline-val)))
         | \-g \--git        => (set-opt 'git' on)
         | \--no-git         => (set-opt \git no)
         | \--include-git    => (set-opt \includeGit yes)

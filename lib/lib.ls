@@ -4,7 +4,7 @@
 (export is-plain-object = -->
     (and) ((and) ((!=) null it), ((is) \object (typeof it))), ((not) Array.isArray it))
 
-(export normalize = --> it.replace /\\/g, "\/")
+(export normalize-rel = --> it.replace /\\/g, "\/")
 
 (export glob-to-regex = (pattern) -->
     (const f = -->
@@ -39,7 +39,7 @@
               regex     : (raw |> glob-to-regex)
         ))))
 
-(export matches-pattern = (name, rel-path, complied) -->
+(export matches-pattern = (name, rel-path, compiled) -->
     (const rel = normalize-rel rel-path)
 
     (for pat in compiled

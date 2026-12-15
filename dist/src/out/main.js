@@ -12,7 +12,7 @@
         return curry$(fs.writeFileSync)(target, payload);
       }(path.isAbsolute(config.outputFile)
         ? config.outputFile
-        : curry$(path.join(config.dir))(
+        : curry$(path.join)(config.dir)(
         function(it){
           return it.outputFile;
         }(

@@ -1,9 +1,10 @@
 (function(){
-  var fs, path, ref$, CONFIG_FILE, DEFAULTS, hasOwn, isPlainObject, compilePatterns, CONFIGKEYS, readConfigFile, readJsonTree, resolveConfig, out$ = typeof exports != 'undefined' && exports || this;
+  var fs, path, ref$, CONFIG_FILE, DEFAULTS, hasOwn, isPlainObject, compilePatterns, flip, CONFIGKEYS, readConfigFile, readJsonTree, resolveConfig, out$ = typeof exports != 'undefined' && exports || this;
   fs = require('fs');
   path = require('path');
   ref$ = require('../cli/options'), CONFIG_FILE = ref$.CONFIG_FILE, DEFAULTS = ref$.DEFAULTS;
   ref$ = require('../../lib/lib'), hasOwn = ref$.hasOwn, isPlainObject = ref$.isPlainObject, compilePatterns = ref$.compilePatterns;
+  flip = require('prelude-ls').flip;
   CONFIGKEYS = ['file', 'outputFile', 'git', 'includeGit', 'ignoreFolders', 'ignoreFiles', 'ignore', 'maxDepth', 'dirsFirst', 'showHidden', 'rootName'];
   out$.readConfigFile = readConfigFile = function(rootDir){
     var cfgPath, raw, parsed, e;

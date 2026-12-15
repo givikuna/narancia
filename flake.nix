@@ -49,7 +49,7 @@
                 ]);
             };
 
-            npmDepsHash = "sha256-PIyahTUfQbI8+Ng3Y63gx38Dpjf+3GzBWwY5/LerMyY=";
+            npmDepsHash = "sha256-8rCYkWW4/0b9loFfAfMYc2zizM87gPdSN2lmao95D6k=";
             dontNpmBuild = true;
             makeCacheWritable = true;
 

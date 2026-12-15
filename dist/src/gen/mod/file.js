@@ -1,13 +1,8 @@
 (function(){
-  var fs, path, walkDir, walkFs, out$ = typeof exports != 'undefined' && exports || this;
+  var fs, path, ref$, shouldIgnore, sortNodes, walkDir, walkFs, out$ = typeof exports != 'undefined' && exports || this;
   fs = require('fs');
   path = require('path');
-  require({
-    '../../../lib/lib': {
-      shouldIgnore: shouldIgnore,
-      sortNodes: sortNodes
-    }
-  });
+  ref$ = require('../../../lib/lib'), shouldIgnore = ref$.shouldIgnore, sortNodes = ref$.sortNodes;
   out$.walkDir = walkDir = curry$(function(dirPath, relPrefix, depth, config){
     var entries, e, nodes, i$, len$, entry, name, rel, isDir, full, children, named, node, ref$, fn1$ = curry$(function(x$, y$){
       return x$ < y$;

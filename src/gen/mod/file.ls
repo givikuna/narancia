@@ -1,10 +1,10 @@
 (const fs = require 'fs')
 (const path = require 'path')
 
-(require {
+(require! {
     '../../../lib/lib': {
-        shouldIgnore,
-        sortNodes
+        should-ignore,
+        sort-nodes
     }
 })
 

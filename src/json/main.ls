@@ -3,7 +3,8 @@
 
 (require! {
     '../cli/options': {CONFIG_FILE, DEFAULTS},
-    '../../lib/lib' : {has-own, is-plain-object, compile-patterns}
+    '../../lib/lib' : {has-own, is-plain-object, compile-patterns},
+    'prelude-ls'    : {flip}
 })
 
 (const CONFIG-KEYS =
@@ -59,4 +60,5 @@
                     (cfg[key] = file-cfg[key])))))
     (cfg.compiled-ignore-folders = compile-patterns cfg.ignore-folders)
     (cfg.compiled-ignore-files   = compile-patterns cfg.ignore-files)
-    (cfg.compiled-ignore         = compile-patterns cfg.ignore))
+    (cfg.compiled-ignore         = compile-patterns cfg.ignore)
+    (cfg))

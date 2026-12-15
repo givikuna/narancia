@@ -30,7 +30,7 @@
       output = gen.generate(config, jsonData);
       return out.emit(output, config);
     } catch (e$) {
-      err = e$.err;
+      err = e$;
       process.stderr.write("narancia " + err.message + "\n");
       return process.exitCode = 1;
     }

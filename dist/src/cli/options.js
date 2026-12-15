@@ -1,8 +1,8 @@
 (function(){
-  var VERSION, CONFIG_FILE, defaults, HELP_TXT, out$ = typeof exports != 'undefined' && exports || this;
+  var VERSION, CONFIG_FILE, DEFAULTS, HELP_TXT, out$ = typeof exports != 'undefined' && exports || this;
   out$.VERSION = VERSION = '0.0.1';
   out$.CONFIG_FILE = CONFIG_FILE = '.narancia.json';
-  out$.defaults = defaults = {
+  out$.DEFAULTS = DEFAULTS = {
     dir: '.',
     file: false,
     outputFile: 'narancia.txt',
