@@ -1,4 +1,4 @@
-export const VERSION = '0.0.1'
+export const VERSION = '0.0.0.8'
 export const CONFIG_FILE = '.narancia.json'
 
 export const DEFAULTS =

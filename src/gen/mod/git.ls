@@ -88,7 +88,7 @@
                                     |> (> 0))))))
         (const git-path = (flip path.join) \.git root-dir)
         (if (fs.exists-sync git-path)
-            (const stat = fs.stat-sync.git-path)
+            (const stat = fs.stat-sync git-path)
             (if (stat.is-directory!)
                 (const git-children = file-mod.walk-dir git-path, \.git 1 config)
                 (children.push (

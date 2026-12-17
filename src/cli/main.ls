@@ -47,7 +47,7 @@
                                     (set-opt \outputFile inline-val)))
         | \--output         => (do
                                 (set-opt \file true)
-                                (set-opt \output-fil (take-val flag, inline-val)))
+                                (set-opt \outputFile (take-val flag, inline-val)))
         | \-g \--git        => (set-opt 'git' on)
         | \--no-git         => (set-opt \git no)
         | \--include-git    => (set-opt \includeGit yes)
