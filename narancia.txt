@@ -28,16 +28,24 @@ narancia/
 │   └── lib.ls
 ├── LICENSE
 ├── main.ls
+├── narancia.txt
 ├── nix/
-│   ├── .keep
+│   ├── checks.nix
+│   ├── devshell.nix
+│   ├── package.nix
 │   └── scripts/
-│       └── .keep
+│       ├── build.sh
+│       ├── install.sh
+│       └── smoke-test.sh
 ├── package-lock.json
 ├── package.json
 ├── README.md
 ├── scripts/
 │   ├── build.lisp
+│   ├── bump-ver.nu
+│   ├── compile-and-build.sh
 │   ├── prefetch-npm-deps.sh
+│   ├── smoke-test.coffee
 │   └── sync-ver.lisp
 └── src/
     ├── cli/
