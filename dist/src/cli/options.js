@@ -1,6 +1,6 @@
 (function(){
   var VERSION, CONFIG_FILE, DEFAULTS, HELP_TXT, out$ = typeof exports != 'undefined' && exports || this;
-  out$.VERSION = VERSION = '0.0.1';
+  out$.VERSION = VERSION = '0.0.0.8';
   out$.CONFIG_FILE = CONFIG_FILE = '.narancia.json';
   out$.DEFAULTS = DEFAULTS = {
     dir: '.',

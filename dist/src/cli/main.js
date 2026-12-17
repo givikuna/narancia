@@ -65,7 +65,7 @@
         break;
       case '--output':
         setOpt('file', true);
-        setOpt('output-fil', takeVal(flag, inlineVal));
+        setOpt('outputFile', takeVal(flag, inlineVal));
         break;
       case '-g':
       case '--git':

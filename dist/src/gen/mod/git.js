@@ -145,7 +145,7 @@
     config))) {
       gitPath = flip(path.join)('.git', rootDir);
       if (fs.existsSync(gitPath)) {
-        stat = fs.statSync.gitPath;
+        stat = fs.statSync(gitPath);
         if (stat.isDirectory()) {
           gitChildren = fileMod.walkDir(gitPath, '.git', 1, config);
           children.push({
